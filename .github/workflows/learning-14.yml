@@ -1,4 +1,4 @@
-name: Example-14 TruffleHog
+name: TruffleHog #example 14
 
 on: push
 
