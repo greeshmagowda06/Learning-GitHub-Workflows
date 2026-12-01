@@ -1,4 +1,4 @@
-name: Example 11 - Report Generation
+name: Report Generation #example 11
 
 on: push
 
