@@ -1,0 +1,7 @@
+rules:
+  - id: javascript.no-eval
+    languages:
+      - javascript
+    message: Avoid eval() because it executes dynamically constructed code.
+    pattern: eval(...)
+    severity: ERROR
