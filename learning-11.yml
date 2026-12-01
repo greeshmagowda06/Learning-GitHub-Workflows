@@ -1,0 +1,18 @@
+name: Example 11 - Report Generation
+
+on: push
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create report
+        run: |
+          mkdir -p reports
+          echo "Security Report" > reports/result.txt
+          echo "Status: Passed" >> reports/result.txt
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: reports/

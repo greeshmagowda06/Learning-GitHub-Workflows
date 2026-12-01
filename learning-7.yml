@@ -1,0 +1,19 @@
+name: GitHub Secrets #example 7
+
+on:
+  push:
+
+jobs:
+  secrets-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify secret available
+        env:
+          LAB_PASSWORD: ${{ secrets.LAB_PASSWORD }}
+        run: |
+          if [ -z "$LAB_PASSWORD" ]; then
+            echo "LAB_PASSWORD is not set"
+            exit 1
+          else
+            echo "LAB_PASSWORD is set"
+          fi

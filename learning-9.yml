@@ -1,0 +1,17 @@
+name: Automated Testing #example 9
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run application tests
+        working-directory: .github/workflows
+        run: node calculator.test.js

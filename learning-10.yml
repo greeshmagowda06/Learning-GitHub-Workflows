@@ -1,0 +1,12 @@
+name: Security Gate #example 10
+
+on: push
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Security verification
+        run: |
+          echo "Security check passed"
+          exit 0

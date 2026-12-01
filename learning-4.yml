@@ -1,0 +1,12 @@
+name: Manual Workflow #example 4
+
+on:
+  workflow_dispatch:
+
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Display message
+        run: echo "Workflow started manually"

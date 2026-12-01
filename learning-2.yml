@@ -1,0 +1,21 @@
+name: Multiple Commands #example 2
+
+on:
+  push:
+
+jobs:
+  system-info:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Display message
+        run: echo "Learning GitHub Actions"
+      - name: Display current directory
+        run: pwd
+      - name: Display Git version
+        run: git --version
+      - name: Execute multiple commands
+        run: |
+          echo "Command one"
+          echo "Command two"
+          echo "Command three"

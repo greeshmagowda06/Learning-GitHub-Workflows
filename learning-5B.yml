@@ -1,0 +1,17 @@
+name: Without Checkout #example 5B
+
+on: push
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout source code 
+        uses: actions/checkout@v2
+      - name: Display current directory
+        run: pwd
+      - name: List available files
+        run: ls -la
+      - name: Display README content
+        run: cat README.md

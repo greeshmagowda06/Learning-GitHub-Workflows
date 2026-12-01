@@ -1,0 +1,17 @@
+name: Environment Variables #example 6A
+on: push
+
+env:
+  APP_NAME: Employee Management System
+  PORT: "5000"
+
+
+jobs:
+  application-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        run: |
+          echo "Application Name: $APP_NAME"
+          echo "Port Number: $PORT"

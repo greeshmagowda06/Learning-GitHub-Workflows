@@ -1,0 +1,31 @@
+name: Environment Configuration #example 6B
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: Employee Management System
+  PORT: "5001"
+  APP_ENV: test
+
+jobs:
+  configuration:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Execute Application
+        run: node app-config.js

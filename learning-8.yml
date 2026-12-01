@@ -1,0 +1,18 @@
+name: Multiple Jobs #example 8
+
+on: push
+
+jobs:
+  job-one:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job One"
+  job-two:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job Two"
+  final-job:
+    needs: [job-one, job-two]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Both jobs completed"
