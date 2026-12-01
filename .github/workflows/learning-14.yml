@@ -1,0 +1,26 @@
+name: Example-14 TruffleHog
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run TruffleHog
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            trufflesecurity/trufflehog:latest \
+            git file:///repo \
+            --no-verification \
+            --no-update \
+            --fail
